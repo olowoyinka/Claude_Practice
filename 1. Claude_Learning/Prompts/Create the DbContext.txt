@@ -1,0 +1,17 @@
+Create the ApplicationDbContext for the solution.
+
+Requirements:
+
+1. Place it inside Infrastructure/Persistence/Context.
+2. Use Entity Framework Core 10.
+3. Configure SQL Server.
+4. Keep entity configurations separate using
+   IEntityTypeConfiguration<T>.
+5. Apply configurations using ApplyConfigurationsFromAssembly.
+6. Enable dependency injection.
+7. Read the connection string from configuration.
+8. Do not hardcode credentials.
+9. Follow Clean Architecture.
+10. Do not put business logic inside DbContext.
+11. Show the files that need to be created or modified.
+12. Build the solution and resolve compilation errors.

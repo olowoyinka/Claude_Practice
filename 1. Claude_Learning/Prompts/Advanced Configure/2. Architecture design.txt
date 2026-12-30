@@ -1,0 +1,17 @@
+Based on the approved requirements, design the system architecture.
+
+Identify:
+
+- Architectural style.
+- Projects and responsibilities.
+- Entities and relationships.
+- Database tables.
+- API endpoints.
+- Application services.
+- Interfaces.
+- Security requirements.
+- External dependencies.
+
+Explain why each architectural decision is appropriate.
+
+Do not implement anything yet.

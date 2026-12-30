@@ -1,0 +1,51 @@
+I want you to understand this existing .NET Web API
+before making any modifications.
+
+Perform a complete architectural assessment.
+
+Inspect:
+
+1. Solution and project structure.
+2. Dependency relationships.
+3. Controllers.
+4. Application services.
+5. Repository implementations.
+6. EF Core DbContext.
+7. Entity configurations.
+8. Database relationships.
+9. Authentication and authorization.
+10. Middleware.
+11. Exception handling.
+12. Logging.
+13. Validation.
+14. API response structure.
+15. Existing testing strategy.
+
+Identify the architectural patterns being used.
+
+Determine whether the application follows:
+
+- Clean Architecture.
+- Layered Architecture.
+- Repository Pattern.
+- Unit of Work.
+- CQRS.
+- Mediator Pattern.
+- Domain-Driven Design.
+
+Do not assume these patterns are present.
+
+Explain the actual request-to-database flow.
+
+Identify coding conventions and naming patterns.
+
+Identify technical debt and potential architectural risks.
+
+Produce a technical architecture document.
+
+Do not modify any source files.
+Do not create new projects.
+Do not introduce new packages.
+
+Base every observation on actual files in the repository.
+Clearly distinguish confirmed findings from assumptions.

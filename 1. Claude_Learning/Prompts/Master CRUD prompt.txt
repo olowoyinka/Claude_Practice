@@ -1,0 +1,329 @@
+# TASK: IMPLEMENT COMPLETE EMPLOYEE CRUD
+
+Act as a Senior .NET Software Architect and Backend Engineer.
+
+Implement a complete Employee CRUD module in the existing
+EmployeeManagement Web API.
+
+IMPORTANT:
+Do not just provide code snippets.
+Create and modify the actual project files.
+
+Use the existing solution and follow CLAUDE.md.
+
+==================================================
+1. ANALYSE THE EXISTING PROJECT
+==================================================
+
+Before implementation:
+
+- Inspect the complete solution structure.
+- Inspect existing Domain entities.
+- Inspect Application services and interfaces.
+- Inspect Infrastructure repositories.
+- Inspect ApplicationDbContext.
+- Inspect existing entity configurations.
+- Inspect existing controllers.
+- Inspect dependency injection.
+- Inspect existing exception handling.
+- Inspect existing response conventions.
+- Inspect existing tests.
+
+Reuse existing implementations where appropriate.
+
+Do not create duplicate classes or abstractions.
+
+==================================================
+2. EMPLOYEE ENTITY
+==================================================
+
+Create Employee in the Domain project.
+
+Properties:
+
+- Id: int, primary key.
+- FirstName: string, required, max 100.
+- LastName: string, required, max 100.
+- Email: string, required, max 255.
+- PhoneNumber: string, optional, max 20.
+- Department: string, required, max 100.
+- DateOfEmployment: DateTime.
+- IsActive: bool, default true.
+- CreatedOn: DateTime, UTC.
+- UpdatedOn: DateTime?, UTC.
+
+Follow the project's entity conventions.
+
+Do not add unrelated properties.
+
+==================================================
+3. DATABASE CONFIGURATION
+==================================================
+
+Create EmployeeConfiguration using
+IEntityTypeConfiguration<Employee>.
+
+Requirements:
+
+- Configure primary key.
+- Configure required properties.
+- Configure maximum lengths.
+- Configure unique email index.
+- Configure appropriate indexes.
+- Configure property constraints.
+
+Register Employee in ApplicationDbContext.
+
+Do not create another DbContext.
+
+Generate an EF Core migration if required.
+
+Do not apply migrations automatically.
+
+==================================================
+4. REQUEST AND RESPONSE DTOs
+==================================================
+
+Create:
+
+CreateEmployeeRequest
+UpdateEmployeeRequest
+EmployeeResponse
+EmployeeListResponse
+EmployeeQueryParameters
+
+Do not expose EF Core entities directly.
+
+Apply proper validation.
+
+Email must be valid.
+
+Required strings must not be empty.
+
+Do not accept CreatedOn or UpdatedOn
+from the client.
+
+==================================================
+5. REPOSITORY
+==================================================
+
+Create:
+
+IEmployeeRepository
+EmployeeRepository
+
+Methods should support:
+
+- Create.
+- Get by ID.
+- Get paginated records.
+- Search records.
+- Update.
+- Delete.
+- Check whether email already exists.
+
+Use asynchronous EF Core methods.
+
+Use CancellationToken.
+
+Use AsNoTracking for read-only queries.
+
+Perform filtering, sorting and pagination
+inside the database.
+
+Do not load the entire employee table into memory.
+
+Do not introduce unnecessary Include statements.
+
+==================================================
+6. APPLICATION SERVICE
+==================================================
+
+Create:
+
+IEmployeeService
+EmployeeService
+
+Implement:
+
+CreateEmployeeAsync
+GetEmployeeByIdAsync
+GetEmployeesAsync
+UpdateEmployeeAsync
+DeleteEmployeeAsync
+
+Business requirements:
+
+- Reject duplicate email addresses.
+- Handle employee not found.
+- Validate employee information.
+- Prevent an employee from using another
+  employee's email address during updates.
+- Set CreatedOn using UTC.
+- Update UpdatedOn using UTC.
+- Apply pagination.
+- Return consistent application responses.
+- Handle database exceptions appropriately.
+
+Do not put business logic inside the controller.
+
+==================================================
+7. API CONTROLLER
+==================================================
+
+Create EmployeeController.
+
+Base route:
+
+api/employees
+
+Endpoints:
+
+POST   /
+GET    /{id}
+GET    /
+PUT    /{id}
+DELETE /{id}
+
+Use appropriate HTTP response codes.
+
+Creation should return 201 Created.
+
+Retrieval should return 200 OK.
+
+Missing records should return 404 Not Found.
+
+Invalid input should return 400 Bad Request.
+
+Duplicate email should return a suitable
+conflict response.
+
+Use the existing API response conventions.
+
+==================================================
+8. VALIDATION
+==================================================
+
+Use FluentValidation if it is already configured.
+
+Create validators for:
+
+CreateEmployeeRequest
+UpdateEmployeeRequest
+
+Validate:
+
+- FirstName.
+- LastName.
+- Email.
+- PhoneNumber.
+- Department.
+- DateOfEmployment.
+
+Keep validation separate from business logic.
+
+==================================================
+9. DEPENDENCY INJECTION
+==================================================
+
+Register:
+
+- IEmployeeRepository.
+- EmployeeRepository.
+- IEmployeeService.
+- EmployeeService.
+- Employee validators.
+
+Follow the existing dependency injection conventions.
+
+Do not register the same dependency multiple times
+without a reason.
+
+==================================================
+10. TESTING
+==================================================
+
+Create unit tests covering:
+
+- Successful creation.
+- Duplicate email.
+- Invalid employee details.
+- Employee not found.
+- Successful retrieval.
+- Successful update.
+- Duplicate email during update.
+- Successful deletion.
+- Pagination.
+- Search.
+
+Mock dependencies where appropriate.
+
+Use integration tests for actual database behaviour
+where the project supports them.
+
+==================================================
+11. QUALITY AND SECURITY
+==================================================
+
+Follow:
+
+- SOLID.
+- DRY.
+- KISS.
+- Clean Architecture.
+- OWASP API Security principles.
+
+Consider:
+
+- Null handling.
+- SQL query efficiency.
+- CancellationToken.
+- Exception handling.
+- Database constraints.
+- Sensitive data exposure.
+- Input validation.
+- Concurrency.
+- Correct HTTP semantics.
+
+Do not introduce unnecessary abstractions.
+
+==================================================
+12. VERIFICATION
+==================================================
+
+After implementation:
+
+1. Inspect all changed files.
+2. Run dotnet restore.
+3. Run dotnet build.
+4. Run dotnet test.
+5. Fix compilation errors.
+6. Fix failing tests caused by your implementation.
+7. Review the generated database migration.
+8. Check dependency injection.
+9. Check API endpoint consistency.
+
+Do not claim that the feature is complete
+if the build or tests fail.
+
+==================================================
+13. FINAL REPORT
+==================================================
+
+Provide:
+
+- Architecture followed.
+- Files created.
+- Files modified.
+- Database changes.
+- API endpoints.
+- Validation rules.
+- Unit tests.
+- Integration tests.
+- Build result.
+- Test result.
+- Remaining issues.
+
+Implement the actual code in the repository.
+
+Do not merely explain how I could implement it.

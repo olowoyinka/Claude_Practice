@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+
+  "permissions": {
+    "defaultMode": "default",
+
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+
+      "Bash(dotnet --info)",
+      "Bash(dotnet --version)",
+      "Bash(dotnet --list-sdks)",
+      "Bash(dotnet --list-runtimes)",
+      "Bash(dotnet restore *)",
+      "Bash(dotnet build *)",
+      "Bash(dotnet test *)",
+      "Bash(dotnet format *)",
+      "Bash(dotnet clean *)",
+      "Bash(dotnet publish *)",
+      "Bash(dotnet list *)",
+
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git branch --show-current)",
+      "Bash(git show *)",
+
+      "Bash(ls *)",
+      "Bash(pwd)",
+      "Bash(find *)",
+      "Bash(grep *)"
+    ],
+
+    "ask": [
+      "Bash(dotnet ef migrations add *)",
+      "Bash(dotnet ef migrations remove *)",
+      "Bash(dotnet ef database update *)",
+      "Bash(dotnet ef database drop *)",
+
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git pull *)",
+      "Bash(git merge *)",
+      "Bash(git rebase *)",
+      "Bash(git reset *)",
+      "Bash(git cherry-pick *)",
+
+      "Bash(docker build *)",
+      "Bash(docker push *)",
+      "Bash(kubectl apply *)",
+      "Bash(kubectl delete *)",
+
+      "Bash(terraform apply *)",
+      "Bash(terraform destroy *)"
+    ],
+
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(./**/appsettings.Production.json)",
+      "Read(./**/credentials.json)",
+      "Read(./**/service-account*.json)",
+
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Edit(./secrets/**)",
+      "Edit(./**/appsettings.Production.json)",
+
+      "Write(./.env)",
+      "Write(./.env.*)",
+      "Write(./secrets/**)",
+      "Write(./**/appsettings.Production.json)",
+
+      "Bash(rm -rf *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git clean -fd *)",
+      "Bash(sqlcmd *)",
+      "Bash(psql *)"
+    ]
+  },
+
+  "hooks": {
+    "PreToolUse": [
+      {
+          "matcher": "Edit|Write|MultiEdit",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "& \"$env:CLAUDE_PROJECT\\.claude\\hooks\\protect-files.ps1\"",
+              "shell": "powershell",
+              "timeout": 10,
+              "onFailure": "block"
+            }
+          ]
+      }
+    ],
+
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+          "type": "command",
+          "command": "& \"$env:CLAUDE_PROJECT\\.claude\\hooks\\format-csharp.ps1\"",
+          "shell": "powershell",
+          "timeout": 60
+          }
+        ]
+      }
+    ],
+
+    "Stop": [
+        {
+        "hooks": [
+            {
+            "type": "command",
+            "command": "& \"$env:CLAUDE_PROJECT\\.claude\\hooks\\validate-build.ps1\"",
+            "shell": "powershell",
+            "timeout": 120
+            }
+          ]
+        }
+      ]
+    }
+}

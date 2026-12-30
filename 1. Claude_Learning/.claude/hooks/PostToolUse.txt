@@ -1,0 +1,14 @@
+Configure a PostToolUse hook for this .NET solution.
+
+Requirements:
+
+1. Trigger after Edit or Write operations.
+2. Only process files ending in .cs.
+3. Run dotnet format on the relevant solution or project.
+4. Do not format unrelated files.
+5. Avoid running the formatter recursively.
+6. Handle missing solution files gracefully.
+7. Do not automatically apply migrations.
+8. Do not run destructive commands.
+9. Use commands compatible with Windows PowerShell.
+10. Show me the proposed settings.json before saving.

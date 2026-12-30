@@ -1,0 +1,11 @@
+Perform final verification of the implemented feature.
+
+Run restore, build and tests.
+
+Inspect Git changes.
+
+Check for unintended modifications.
+
+Check configuration and migration safety.
+
+Provide a final report showing verified results and anything that remains unverified.

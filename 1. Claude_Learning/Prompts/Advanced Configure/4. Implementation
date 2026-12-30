@@ -1,0 +1,9 @@
+Implement the approved technical design.
+
+Follow CLAUDE.md and existing project conventions.
+
+Create the actual source files.
+
+Implement one logical module at a time.
+
+Build and test after each meaningful implementation stage.

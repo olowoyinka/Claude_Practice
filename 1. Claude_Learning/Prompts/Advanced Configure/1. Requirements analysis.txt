@@ -1,0 +1,7 @@
+Analyse the business requirement.
+
+Identify functional requirements, non-functional requirements, business rules, edge cases and acceptance criteria.
+
+Do not write code.
+
+Highlight any missing information that could affect the implementation.

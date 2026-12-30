@@ -1,0 +1,18 @@
+Perform an independent code review.
+
+Review:
+
+- Architecture.
+- SOLID compliance.
+- Security.
+- SQL performance.
+- EF Core queries.
+- Null handling.
+- Exception handling.
+- Validation.
+- Test coverage.
+- API response correctness.
+
+Report issues by severity.
+
+Do not change files until I approve the findings.

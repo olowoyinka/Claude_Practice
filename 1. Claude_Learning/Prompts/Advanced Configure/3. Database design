@@ -1,0 +1,17 @@
+Design the SQL Server database schema.
+
+Provide:
+
+- Tables.
+- Columns.
+- Data types.
+- Primary keys.
+- Foreign keys.
+- Indexes.
+- Unique constraints.
+- Relationships.
+- Delete behaviours.
+
+Consider query performance and data integrity.
+
+Do not execute SQL or apply migrations.

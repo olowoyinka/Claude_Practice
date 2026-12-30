@@ -1,0 +1,86 @@
+{
+  "mcpServers": {
+
+    "local-sql-server": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "tools/EmployeeManagement.Mcp/EmployeeManagement.Mcp.csproj",
+        "--no-launch-profile"
+      ],
+      "env": {
+        "ConnectionStrings__DefaultConnection": "${EMPLOYEE_DB_CONNECTION}"
+      }
+    },
+
+    "local-documentation": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "./docs",
+        "./architecture"
+      ]
+    },
+
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ]
+    },
+
+    "github": {
+      "type": "http",
+      "url": "https://YOUR-GITHUB-MCP-ENDPOINT/mcp",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_TOKEN}"
+      }
+    },
+
+    "jira": {
+      "type": "http",
+      "url": "https://YOUR-JIRA-MCP-ENDPOINT/mcp",
+      "headers": {
+        "Authorization": "Bearer ${JIRA_TOKEN}"
+      }
+    },
+
+    "sentry": {
+      "type": "http",
+      "url": "https://YOUR-SENTRY-MCP-ENDPOINT/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SENTRY_TOKEN}"
+      }
+    },
+
+    "cicd": {
+      "type": "http",
+      "url": "https://YOUR-CICD-MCP-ENDPOINT/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CICD_TOKEN}"
+      }
+    },
+
+    "employee-management": {
+      "type": "http",
+      "url": "http://localhost:5005/mcp"
+    },
+
+    "employee-management-stdio": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "tools/EmployeeManagement.Mcp/EmployeeManagement.Mcp.csproj",
+        "--no-launch-profile"
+      ]
+    }
+  }
+}
